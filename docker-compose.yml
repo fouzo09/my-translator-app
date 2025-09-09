@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  pdf-translator:
+    build: .
+    image: pdf-translator:latest
+    container_name: pdf-translator
+
+    # Volumes pour les fichiers d'entrée et sortie
+    volumes:
+      - ./input:/app/input:ro       # Lecture seule pour les fichiers source
+      - ./output:/app/output:rw     # Lecture/écriture pour les résultats
+      - ./logs:/app/logs:rw         # Logs de l'application
+
+    # Variables d'environnement
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Europe/Paris
+
+    # Ressources limitées (optionnel)
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+    # Redémarrage automatique en cas d'erreur
+    restart: unless-stopped
+
+    # Vérification de santé
+    healthcheck:
+      test: ["/app/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+    # Réseau (si nécessaire pour d'autres services)
+    networks:
+      - translator-network
+
+  # Service optionnel : interface web simple (future extension)
+  # web-interface:
+  #   build: ./web
+  #   ports:
+  #     - "8080:8080"
+  #   depends_on:
+  #     - pdf-translator
+  #   networks:
+  #     - translator-network
+
+networks:
+  translator-network:
+    driver: bridge
+
+# Volumes nommés (optionnel)
+volumes:
+  translator-logs:
+    driver: local

@@ -1,0 +1,57 @@
+# Ignorer les fichiers non nécessaires dans l'image Docker
+
+# Répertoires de travail local
+input/
+output/
+logs/
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.temp
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.cache/
+
+# Environnements virtuels
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Documentation et tests
+README.md
+docs/
+tests/
+*.md
+
+# Fichiers de configuration locaux
+.env
+.env.local
+config.local.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
